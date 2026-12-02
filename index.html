@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b1b">
+  <title>G0799 — Mycelium Inclinometer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✣</span><div><strong>MYCELIUM</strong><small>INCLINOMETER · G0799</small></div></div>
+      <div class="top-stats">
+        <div><small>LEVEL</small><strong id="levelLabel">01 / 07</strong></div>
+        <div><small>SCORE</small><strong id="scoreLabel">0000</strong></div>
+        <div><small>STABILITY</small><strong id="stabilityLabel">100%</strong></div>
+      </div>
+      <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">♫</button>
+    </header>
+
+    <section class="game-stage">
+      <canvas id="gameCanvas" width="960" height="600" aria-label="Mycelium Inclinometer game"></canvas>
+
+      <div id="rulesScreen" class="overlay">
+        <div class="panel info-panel">
+          <p class="eyebrow">IMPORTANT · READ BEFORE PLAYING</p>
+          <h2>Game Rules &amp; Controls</h2>
+          <p class="intro">Read these simple controls. Press the button below to enter the grove and start playing.</p>
+          <div class="instruction-grid">
+            <div><b>A KEY</b><span>Tilt the balance beam to the RIGHT and guide a coin to Chute B.</span></div>
+            <div><b>D KEY</b><span>Tilt the balance beam to the LEFT and guide a coin to Chute A.</span></div>
+            <div><b>SPACEBAR</b><span>Release a coin. The beam angle chooses its chute.</span></div>
+            <div><b>P KEY</b><span>Pause or resume the game.</span></div>
+          </div>
+          <p class="tip">Goal: deliver the required coins to BOTH chutes before time runs out. Keep Stability above 0%, avoid purple spores, and finish all 7 levels. Each delivered coin adds 100 points; completing a level gives a time bonus.</p>
+          <button id="acceptRulesBtn" class="primary-btn">OKAY, I READ IT AND UNDERSTAND IT</button>
+        </div>
+      </div>
+
+      <div id="menuScreen" class="overlay">
+        <div class="panel hero-panel">
+          <p class="eyebrow">SUBTERRANEAN FIELD SIMULATION · 07 SECTORS</p>
+          <h1>Mycelium<br><em>Inclinometer</em></h1>
+          <p class="intro">Guide the living network. Balance the plumb-bob. Keep both supply chutes flowing.</p>
+          <button id="playBtn" class="primary-btn">ENTER THE GROVE <span>→</span></button>
+          <button id="howBtn" class="text-btn">HOW TO PLAY</button>
+        </div>
+      </div>
+
+      <div id="howScreen" class="overlay hidden">
+        <div class="panel info-panel">
+          <p class="eyebrow">FIELD MANUAL</p><h2>Read the network</h2>
+          <div class="instruction-grid">
+            <div><b>A / D</b><span>A = tilt right. D = tilt left.</span></div>
+            <div><b>SPACEBAR</b><span>Release a coin into the chutes.</span></div>
+            <div><b>Keep the bob centered</b><span>Extreme tilt drains stability.</span></div>
+            <div><b>Avoid purple spores</b><span>Spore dead-ends damage the network.</span></div>
+          </div>
+          <p class="tip">Balance both chute meters. Each sector has a different delivery target.</p>
+          <button id="backBtn" class="primary-btn">GOT IT</button>
+        </div>
+      </div>
+
+      <div id="pauseScreen" class="overlay hidden">
+        <div class="panel compact-panel"><p class="eyebrow">FIELD PAUSED</p><h2>Take a breath.</h2><button id="resumeBtn" class="primary-btn">RESUME</button></div>
+      </div>
+
+      <div id="endScreen" class="overlay hidden">
+        <div class="panel compact-panel">
+          <p class="eyebrow" id="endEyebrow">SECTOR COMPLETE</p><h2 id="endTitle">Network stabilized</h2>
+          <p id="endMessage" class="intro"></p>
+          <button id="nextBtn" class="primary-btn">NEXT SECTOR →</button>
+          <button id="retryBtn" class="text-btn">RETRY SECTOR</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="hud">
+      <div class="chute">
+        <div class="chute-head"><span>◀ CHUTE A</span><strong id="leftCount">0 / 4</strong></div>
+        <div class="meter"><span id="leftMeter"></span></div>
+      </div>
+      <div class="center-hud"><span class="live-dot"></span><span id="statusText">AWAITING FIELD INPUT</span><small>SPACE · RELEASE COIN &nbsp; | &nbsp; P · PAUSE</small></div>
+      <div class="chute">
+        <div class="chute-head"><span>CHUTE B ▶</span><strong id="rightCount">0 / 4</strong></div>
+        <div class="meter"><span id="rightMeter"></span></div>
+      </div>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
