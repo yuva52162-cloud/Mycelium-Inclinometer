@@ -240,8 +240,8 @@
   $('howBtn').onclick=()=>show('howScreen');
   $('backBtn').onclick=()=>show('menuScreen');
   $('resumeBtn').onclick=()=>{paused=false;show('');last=performance.now();};
-  $('retryBtn').onclick=()=>{resetLevel();running=true;show('');last=performance.now();};
-  $('nextBtn').onclick=()=>{if(level===6){start();return;}level++;resetLevel();running=true;show('');last=performance.now();};
+  $('retryBtn').onclick=()=>{resetLevel();running=true;show('');last=performance.now();syncMobileControls();};
+  $('nextBtn').onclick=()=>{if(level===6){start();return;}level++;resetLevel();running=true;show('');last=performance.now();syncMobileControls();};
   $('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'♫':'♪';};
   resetLevel();show('rulesScreen');syncMobileControls();requestAnimationFrame(loop);
 })();
