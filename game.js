@@ -29,7 +29,7 @@
     for(let i=0;i<3+Math.floor(level/2);i++) addSpore();
     updateHud();setStatus('NETWORK READY · BALANCE THE BEAM');
   }
-  function start(){level=0;score=0;resetLevel();running=true;show('');last=performance.now();}
+  function start(){level=0;score=0;resetLevel();running=true;show('');last=performance.now();syncMobileControls();}
   function addSpore(){
     spores.push({x:150+Math.random()*660,y:330+Math.random()*95,r:9+Math.random()*8,phase:Math.random()*6});
   }
@@ -54,7 +54,7 @@
   }
   function beep(freq,duration){try{const AC=window.AudioContext||window.webkitAudioContext;const a=new AC();const o=a.createOscillator(),g=a.createGain();o.frequency.value=freq;g.gain.value=.035;o.connect(g);g.connect(a.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,a.currentTime+duration);o.stop(a.currentTime+duration);}catch(e){}}
   function finish(win){
-    ended=true;running=false;show('endScreen');
+    ended=true;running=false;syncMobileControls();show('endScreen');
     $('endEyebrow').textContent=win?'SECTOR COMPLETE':'NETWORK FAILURE';
     $('endTitle').textContent=win?(level===6?'Grove restored!':'Network stabilized'):'The network tipped';
     $('endMessage').textContent=win?`You balanced both chutes in ${levels[level].name}. Score: ${score}.`:'The plumb-bob lost its balance or the field timer expired. Reset the sector and try a steadier approach.';
@@ -200,6 +200,41 @@
     if(e.key.toLowerCase()==='p'&&running&&!ended){paused=!paused;show(paused?'pauseScreen':'');setStatus(paused?'FIELD PAUSED':'FIELD ACTIVE');}
   });
   document.addEventListener('keyup',e=>{keys[e.key]=false;keys[e.key.toLowerCase()]=false;});
+
+  // Touch controls share the same input state as the keyboard controls.
+  const mobileControls = $('mobileControls');
+  const touchPointers = new Map();
+  function clearTouchPointer(e){
+    const control = touchPointers.get(e.pointerId);
+    if(control === 'left') keys.d = false;
+    if(control === 'right') keys.a = false;
+    touchPointers.delete(e.pointerId);
+  }
+  mobileControls.querySelectorAll('[data-control]').forEach(button=>{
+    const control = button.dataset.control;
+    button.addEventListener('pointerdown',e=>{
+      e.preventDefault();
+      if(control === 'left' || control === 'right'){
+        button.setPointerCapture(e.pointerId);
+        touchPointers.set(e.pointerId,control);
+        keys[control === 'left' ? 'd' : 'a'] = true;
+      } else if(control === 'coin') {
+        releasePod();
+      } else if(control === 'pause' && running && !ended) {
+        paused = !paused;
+        show(paused ? 'pauseScreen' : '');
+        setStatus(paused ? 'FIELD PAUSED' : 'FIELD ACTIVE');
+      }
+    });
+    button.addEventListener('pointerup',clearTouchPointer);
+    button.addEventListener('pointercancel',clearTouchPointer);
+    button.addEventListener('lostpointercapture',clearTouchPointer);
+    button.addEventListener('contextmenu',e=>e.preventDefault());
+  });
+  function syncMobileControls(){
+    mobileControls.classList.toggle('hidden',!running || ended);
+  }
+
   $('playBtn').onclick=start;
   $('acceptRulesBtn').onclick=start;
   $('howBtn').onclick=()=>show('howScreen');
@@ -208,5 +243,5 @@
   $('retryBtn').onclick=()=>{resetLevel();running=true;show('');last=performance.now();};
   $('nextBtn').onclick=()=>{if(level===6){start();return;}level++;resetLevel();running=true;show('');last=performance.now();};
   $('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'♫':'♪';};
-  resetLevel();show('rulesScreen');requestAnimationFrame(loop);
+  resetLevel();show('rulesScreen');syncMobileControls();requestAnimationFrame(loop);
 })();
