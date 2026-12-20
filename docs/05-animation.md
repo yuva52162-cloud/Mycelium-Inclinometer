@@ -1,0 +1,2 @@
+# Animation
+The beam eases toward input, the pendulum swings with damping, spores pulse, seeds arc under gravity, and deliveries emit radial particle bursts. Glow and layered gradients create 3D-inspired depth.
