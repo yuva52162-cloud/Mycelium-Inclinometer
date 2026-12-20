@@ -1,20 +1,25 @@
 # G0799 — Mycelium Inclinometer
 
-A browser game built with HTML, CSS, JavaScript and the Canvas 2D API.
+A responsive two-level balancing puzzle made with HTML, CSS, JavaScript and Canvas 2D.
 
-## Run in VS Code
-1. Extract the ZIP.
-2. Open the `G0799_Mycelium_Inclinometer` folder in VS Code.
-3. Open `index.html` in a browser, or use the VS Code Live Server extension.
-4. The Rules & Controls screen appears first. Click **OKAY, I READ IT AND UNDERSTAND IT** to begin.
+## Play online
+https://yuva52162-cloud.github.io/Mycelium-Inclinometer/
+
+## Levels
+1. **Luminous Grove** — green bioluminescent forest, four seeds per pool, gentler hazards.
+2. **Crystal Cavern** — blue-violet crystal world, six seeds per pool, faster hazards.
 
 ## Controls
-- A: tilt right; D: tilt left. Arrow keys are also supported.
-- Space: release a coin. A/right sends it toward Chute B; D/left sends it toward Chute A.
-- P: pause / resume.\n- On phones and tablets, use the on-screen LEFT, RIGHT, COIN and PAUSE buttons. Hold LEFT or RIGHT to tilt; tap COIN to release a pod.
+- A / Right Arrow: tilt right.
+- D / Left Arrow: tilt left.
+- Space: release a seed.
+- P: pause or resume.
+- On phones: use the LEFT, RIGHT, SEED and PAUSE touch buttons.
 
 ## Goal
-Fill both chute targets before time runs out. Keep the pendulum stable and avoid spore dead-ends. There are seven increasingly challenging sectors.
+Fill both pools before time expires. Avoid purple spores and keep stability above zero.
 
-No build tools or external JavaScript libraries are required. Google Fonts are optional; the game falls back to system fonts.
-\n## Mobile play\nThe game uses a responsive layout for narrow screens. Open the published GitHub Pages URL in your phone browser; the touch control strip appears when gameplay starts. Rotate to landscape for a wider play field if you prefer.\n
+## Run locally
+Open `index.html` in a browser or use VS Code Live Server. No build step or package installation is required.
+
+See the `docs/` folder for controls, level design, animation, accessibility, mobile support, testing and deployment notes.
